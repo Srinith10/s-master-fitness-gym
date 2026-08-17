@@ -1,4 +1,4 @@
-// S Master Fitness & Gym (AC) - Black & Violet Theme Script
+// S Master Fitness & Gym (AC) - Calm Light Theme Script
 
 document.addEventListener('DOMContentLoaded', () => {
   const PHONE_NUMBER = "918925161787";
@@ -17,20 +17,20 @@ document.addEventListener('DOMContentLoaded', () => {
     if (currentHour >= 5 && currentHour < 23) {
       gymStatusBadge.innerHTML = `
         <div class="live-dot"></div>
-        <span class="text-violet-300 font-extrabold text-xs tracking-wider uppercase">GYM IS OPEN NOW</span>
+        <span class="text-emerald-700 font-extrabold text-xs tracking-wider uppercase">GYM IS OPEN NOW</span>
       `;
     } else {
       gymStatusBadge.innerHTML = `
-        <div class="w-2.5 h-2.5 rounded-full bg-purple-400"></div>
-        <span class="text-purple-300 font-extrabold text-xs tracking-wider uppercase">CLOSED NOW • OPENS 5:00 AM</span>
+        <div class="w-2.5 h-2.5 rounded-full bg-amber-500"></div>
+        <span class="text-amber-700 font-extrabold text-xs tracking-wider uppercase">CLOSED NOW • OPENS 5:00 AM</span>
       `;
     }
   }
   updateGymStatus();
-  setInterval(updateGymStatus, 60000); // Audit every minute
+  setInterval(updateGymStatus, 60000);
 
   // -------------------------------------------------------------
-  // 2. Live Notification Toast Ticker (Simulated Real-time Activity)
+  // 2. Live Notification Toast Ticker
   // -------------------------------------------------------------
   const liveToast = document.getElementById('live-toast');
   const toastText = document.getElementById('toast-text');
@@ -52,7 +52,6 @@ document.addEventListener('DOMContentLoaded', () => {
     liveToast.classList.remove('hide');
     liveToast.classList.add('show');
 
-    // Hide after 5 seconds
     setTimeout(() => {
       liveToast.classList.remove('show');
       liveToast.classList.add('hide');
@@ -61,7 +60,6 @@ document.addEventListener('DOMContentLoaded', () => {
     activityIdx = (activityIdx + 1) % activities.length;
   }
 
-  // First toast after 3 seconds, then every 22 seconds
   setTimeout(showNextToast, 3000);
   setInterval(showNextToast, 22000);
 
@@ -92,7 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // -------------------------------------------------------------
-  // 4. Navbar Scroll Glassmorphism Effect & Active Section Audit
+  // 4. Navbar Scroll Effect & Active Section Audit
   // -------------------------------------------------------------
   const navbar = document.getElementById('navbar');
   const sections = document.querySelectorAll('section[id]');
@@ -100,14 +98,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   window.addEventListener('scroll', () => {
     if (window.scrollY > 40) {
-      navbar.classList.add('py-3', 'shadow-2xl', 'bg-black/90');
+      navbar.classList.add('py-3', 'shadow-md', 'bg-white/95');
       navbar.classList.remove('py-5');
     } else {
       navbar.classList.add('py-5');
-      navbar.classList.remove('py-3', 'shadow-2xl', 'bg-black/90');
+      navbar.classList.remove('py-3', 'shadow-md', 'bg-white/95');
     }
 
-    // ScrollSpy active link highlighting
     let scrollY = window.pageYOffset;
     sections.forEach(current => {
       const sectionHeight = current.offsetHeight;
@@ -116,9 +113,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
         navLinks.forEach(a => {
-          a.classList.remove('text-purple-400', 'font-extrabold');
+          a.classList.remove('text-purple-700', 'font-extrabold');
           if (a.getAttribute('href') === `#${sectionId}`) {
-            a.classList.add('text-purple-400', 'font-extrabold');
+            a.classList.add('text-purple-700', 'font-extrabold');
           }
         });
       }
@@ -126,18 +123,18 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // -------------------------------------------------------------
-  // 5. Branch Switcher (Railway Road vs West Raja Street)
+  // 5. Branch Switcher
   // -------------------------------------------------------------
   const branchBtns = document.querySelectorAll('.branch-tab-btn');
   const branchDetails = document.querySelectorAll('.branch-detail-content');
 
   branchBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      branchBtns.forEach(b => b.classList.remove('active', 'bg-purple-600', 'text-white'));
-      branchBtns.forEach(b => b.classList.add('bg-gray-800', 'text-gray-300'));
+      branchBtns.forEach(b => b.classList.remove('active', 'bg-purple-700', 'text-white'));
+      branchBtns.forEach(b => b.classList.add('bg-slate-100', 'text-slate-700'));
 
-      btn.classList.add('active', 'bg-purple-600', 'text-white', 'font-bold');
-      btn.classList.remove('bg-gray-800', 'text-gray-300');
+      btn.classList.add('active', 'bg-purple-700', 'text-white', 'font-bold');
+      btn.classList.remove('bg-slate-100', 'text-slate-700');
 
       const targetBranch = btn.getAttribute('data-branch');
       branchDetails.forEach(detail => {
@@ -182,7 +179,7 @@ document.addEventListener('DOMContentLoaded', () => {
         recDetails = `Great choice! Build stamina and core endurance with battle ropes, kettlebells, and treadmill cardio intervals.`;
       }
 
-      quizRecommendationText.innerHTML = `<strong class="text-purple-300 font-bold block text-base mb-1">${recTitle}</strong>${recDetails}`;
+      quizRecommendationText.innerHTML = `<strong class="text-purple-700 font-bold block text-base mb-1">${recTitle}</strong>${recDetails}`;
       quizResultBox.classList.remove('hidden');
 
       const msg = encodeURIComponent(`Hi S Master Fitness! I completed the program finder on your website.\nGoal: ${goal}\nExperience: ${exp}\nTime: ${time}\nRecommended: ${recTitle}`);
@@ -215,19 +212,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (bmi < 18.5) {
           category = 'Underweight';
-          colorClass = 'text-blue-400';
+          colorClass = 'text-blue-600';
           advice = 'We recommend our specialized Weight Gain & Hypertrophy Program with customized high-calorie meal plans to build healthy muscle mass!';
         } else if (bmi >= 18.5 && bmi < 24.9) {
           category = 'Normal Weight';
-          colorClass = 'text-green-400';
+          colorClass = 'text-emerald-600';
           advice = 'Great shape! Maintain your fitness levels with our Body Sculpting, Muscle Toning & CrossFit Conditioning programs.';
         } else if (bmi >= 25 && bmi < 29.9) {
           category = 'Overweight';
-          colorClass = 'text-purple-400';
+          colorClass = 'text-purple-600';
           advice = 'Our Weight Loss & Fat Burning Circuit coupled with personal trainer accountability will help you shed extra pounds quickly and safely!';
         } else {
           category = 'Obese Range';
-          colorClass = 'text-red-400';
+          colorClass = 'text-red-600';
           advice = 'Take control today! Work 1-on-1 with our Certified Personal Coaches for low-impact cardio, metabolism reset & lifestyle transformation.';
         }
 

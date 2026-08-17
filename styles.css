@@ -1,25 +1,29 @@
 /* 
-  S Master Fitness & Gym (AC) - Calm Black & Violet Theme
+  S Master Fitness & Gym (AC) - Calm Mild Light Theme
   Color Palette: 
-  - Dark background: #08070c, #0d0b14, #120e1c
-  - Calm Violet Accent: #8B5CF6, #A855F7, #9333EA
-  - Soft Lilac / Lavender Highlight: #C084FC, #DDD6FE
-  - Text & Accents: #F3F4F6, #E5E7EB, #9CA3AF
+  - Main Background: #F8FAFC, #F1F5F9, #FAF5FF
+  - Card Background: #FFFFFF (Clean White with subtle border & soft shadow)
+  - Primary Accent: #7C3AED (Calm Deep Violet)
+  - Secondary Accent: #8B5CF6, #6D28D9
+  - Soft Highlight: #EDE9FE, #DDD6FE
+  - Text Primary: #0F172A (Dark Slate)
+  - Text Secondary: #475569 (Medium Slate)
 */
 
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..900;1,300..900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
 
 :root {
-  --bg-main: #08070c;
-  --bg-card: #120e1c;
-  --bg-card-hover: #191428;
-  --violet-primary: #8B5CF6;
-  --violet-hover: #7C3AED;
-  --violet-glow: rgba(139, 92, 246, 0.35);
-  --text-main: #F9FAFB;
-  --text-muted: #9CA3AF;
-  --glass-bg: rgba(18, 14, 28, 0.8);
-  --glass-border: rgba(139, 92, 246, 0.18);
+  --bg-main: #F8FAFC;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #FFFFFF;
+  --violet-primary: #7C3AED;
+  --violet-hover: #6D28D9;
+  --violet-light: #F3E8FF;
+  --violet-glow: rgba(124, 58, 237, 0.15);
+  --text-main: #0F172A;
+  --text-muted: #475569;
+  --glass-bg: rgba(255, 255, 255, 0.88);
+  --glass-border: rgba(124, 58, 237, 0.12);
 }
 
 body {
@@ -32,6 +36,7 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Montserrat', sans-serif;
+  color: #0F172A;
 }
 
 /* Custom Scrollbar */
@@ -39,10 +44,10 @@ h1, h2, h3, h4, h5, h6 {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #08070c;
+  background: #F1F5F9;
 }
 ::-webkit-scrollbar-thumb {
-  background: #231c36;
+  background: #CBD5E1;
   border-radius: 5px;
 }
 ::-webkit-scrollbar-thumb:hover {
@@ -51,67 +56,69 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Glassmorphism utility */
 .glass-nav {
-  background: rgba(8, 7, 12, 0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(139, 92, 246, 0.15);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(124, 58, 237, 0.12);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
 }
 
 .glass-card {
-  background: rgba(18, 14, 28, 0.75);
+  background: #FFFFFF;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(124, 58, 237, 0.12);
+  box-shadow: 0 10px 30px -10px rgba(124, 58, 237, 0.08);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .glass-card:hover {
-  border-color: rgba(139, 92, 246, 0.45);
-  transform: translateY(-6px);
-  box-shadow: 0 12px 35px -10px rgba(139, 92, 246, 0.22);
+  border-color: rgba(124, 58, 237, 0.35);
+  transform: translateY(-5px);
+  box-shadow: 0 16px 35px -10px rgba(124, 58, 237, 0.16);
 }
 
 .violet-glow {
-  box-shadow: 0 0 30px rgba(139, 92, 246, 0.3);
+  box-shadow: 0 0 25px rgba(124, 58, 237, 0.2);
 }
 
 .violet-border-glow {
-  box-shadow: 0 0 18px rgba(139, 92, 246, 0.35);
+  box-shadow: 0 0 18px rgba(124, 58, 237, 0.25);
   border-color: var(--violet-primary);
 }
 
 /* Gradient Text */
 .text-violet-gradient {
-  background: linear-gradient(135deg, #DDD6FE 0%, #A855F7 50%, #7C3AED 100%);
+  background: linear-gradient(135deg, #6D28D9 0%, #7C3AED 50%, #8B5CF6 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .text-lilac-gradient {
-  background: linear-gradient(135deg, #F3E8FF 0%, #C084FC 50%, #9333EA 100%);
+  background: linear-gradient(135deg, #5B21B6 0%, #7C3AED 50%, #A855F7 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 /* Hero Background Overlay */
 .hero-overlay {
-  background: linear-gradient(180deg, rgba(8, 7, 12, 0.7) 0%, rgba(8, 7, 12, 0.9) 65%, #08070c 100%),
-              radial-gradient(circle at 50% 25%, rgba(139, 92, 246, 0.15) 0%, transparent 65%);
+  background: linear-gradient(180deg, rgba(248, 250, 252, 0.82) 0%, rgba(248, 250, 252, 0.95) 70%, #F8FAFC 100%),
+              radial-gradient(circle at 50% 25%, rgba(124, 58, 237, 0.08) 0%, transparent 65%);
 }
 
 /* Calm pulse ring */
 @keyframes pulse-ring {
   0% {
     transform: scale(0.97);
-    box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.5);
+    box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.4);
   }
   70% {
     transform: scale(1.01);
-    box-shadow: 0 0 0 16px rgba(139, 92, 246, 0);
+    box-shadow: 0 0 0 16px rgba(124, 58, 237, 0);
   }
   100% {
     transform: scale(0.97);
-    box-shadow: 0 0 0 0 rgba(139, 92, 246, 0);
+    box-shadow: 0 0 0 0 rgba(124, 58, 237, 0);
   }
 }
 
@@ -124,35 +131,35 @@ h1, h2, h3, h4, h5, h6 {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background-color: #a855f7;
-  box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.7);
+  background-color: #10B981;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
   animation: dot-pulse 2s infinite;
 }
 
 @keyframes dot-pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.7);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
   }
   70% {
-    box-shadow: 0 0 0 8px rgba(168, 85, 247, 0);
+    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(168, 85, 247, 0);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
   }
 }
 
 /* Modal styles */
 .modal-overlay {
-  background: rgba(4, 3, 7, 0.88);
-  backdrop-filter: blur(12px);
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(10px);
 }
 
 /* Tab active state */
 .branch-tab-btn.active {
-  background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+  background: linear-gradient(135deg, #7C3AED 0%, #6D28D9 100%);
   color: #ffffff;
   font-weight: 700;
-  box-shadow: 0 0 18px rgba(139, 92, 246, 0.45);
+  box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
 }
 
 /* Accordion transition */
