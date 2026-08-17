@@ -1,6 +1,7 @@
-// S Master Fitness & Gym (AC) - Active Interactive Website Scripts
+// S Master Fitness & Gym (AC) - Black & Violet Theme Script
 
 document.addEventListener('DOMContentLoaded', () => {
+  const PHONE_NUMBER = "918925161787";
   
   // -------------------------------------------------------------
   // 1. Dynamic Live Gym Status Indicator (Open 5:00 AM - 11:00 PM)
@@ -16,12 +17,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (currentHour >= 5 && currentHour < 23) {
       gymStatusBadge.innerHTML = `
         <div class="live-dot"></div>
-        <span class="text-green-400 font-extrabold text-xs tracking-wider uppercase">GYM IS OPEN NOW</span>
+        <span class="text-violet-300 font-extrabold text-xs tracking-wider uppercase">GYM IS OPEN NOW</span>
       `;
     } else {
       gymStatusBadge.innerHTML = `
-        <div class="w-2.5 h-2.5 rounded-full bg-amber-500"></div>
-        <span class="text-amber-400 font-extrabold text-xs tracking-wider uppercase">CLOSED NOW • OPENS 5:00 AM</span>
+        <div class="w-2.5 h-2.5 rounded-full bg-purple-400"></div>
+        <span class="text-purple-300 font-extrabold text-xs tracking-wider uppercase">CLOSED NOW • OPENS 5:00 AM</span>
       `;
     }
   }
@@ -29,46 +30,17 @@ document.addEventListener('DOMContentLoaded', () => {
   setInterval(updateGymStatus, 60000); // Audit every minute
 
   // -------------------------------------------------------------
-  // 2. Active Offer Countdown Clock (Limited Time Gym Offer)
-  // -------------------------------------------------------------
-  const hoursEl = document.getElementById('timer-hours');
-  const minsEl = document.getElementById('timer-mins');
-  const secsEl = document.getElementById('timer-secs');
-
-  // Set target 24h countdown
-  let totalSeconds = (2 * 3600) + (45 * 60) + 30;
-
-  function updateCountdown() {
-    if (!hoursEl || !minsEl || !secsEl) return;
-
-    if (totalSeconds <= 0) {
-      totalSeconds = 24 * 3600; // Reset for demo looping
-    } else {
-      totalSeconds--;
-    }
-
-    const h = Math.floor(totalSeconds / 3600);
-    const m = Math.floor((totalSeconds % 3600) / 60);
-    const s = totalSeconds % 60;
-
-    hoursEl.textContent = String(h).padStart(2, '0');
-    minsEl.textContent = String(m).padStart(2, '0');
-    secsEl.textContent = String(s).padStart(2, '0');
-  }
-  setInterval(updateCountdown, 1000);
-
-  // -------------------------------------------------------------
-  // 3. Live Notification Toast Ticker (Simulated Real-time Activity)
+  // 2. Live Notification Toast Ticker (Simulated Real-time Activity)
   // -------------------------------------------------------------
   const liveToast = document.getElementById('live-toast');
   const toastText = document.getElementById('toast-text');
   
   const activities = [
-    "🔥 Ramesh K. just claimed a Free 1-Day Trial Pass at Railway Rd!",
+    "✨ Ramesh K. just claimed a Free 1-Day Trial Pass at Railway Rd!",
     "⭐ Priya S. left a 5-Star review: 'Best safe AC gym for women in Kanchipuram!'",
     "💪 14 people booked a gym trial today!",
     "🏋️ New Personal Training slot opened at West Raja Street branch!",
-    "🔥 Karthik R. joined the Quarterly Transformation Plan!"
+    "✨ Karthik R. joined S Master Fitness!"
   ];
 
   let activityIdx = 0;
@@ -94,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setInterval(showNextToast, 22000);
 
   // -------------------------------------------------------------
-  // 4. Mobile Menu Navigation Toggle
+  // 3. Mobile Menu Navigation Toggle
   // -------------------------------------------------------------
   const menuBtn = document.getElementById('menu-btn');
   const mobileMenu = document.getElementById('mobile-menu');
@@ -120,7 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // -------------------------------------------------------------
-  // 5. Navbar Scroll Glassmorphism Effect & Active Section Audit
+  // 4. Navbar Scroll Glassmorphism Effect & Active Section Audit
   // -------------------------------------------------------------
   const navbar = document.getElementById('navbar');
   const sections = document.querySelectorAll('section[id]');
@@ -144,9 +116,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
         navLinks.forEach(a => {
-          a.classList.remove('text-yellow-400', 'font-extrabold');
+          a.classList.remove('text-purple-400', 'font-extrabold');
           if (a.getAttribute('href') === `#${sectionId}`) {
-            a.classList.add('text-yellow-400', 'font-extrabold');
+            a.classList.add('text-purple-400', 'font-extrabold');
           }
         });
       }
@@ -154,49 +126,17 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // -------------------------------------------------------------
-  // 6. Pricing Plan Duration Toggle (Monthly, Quarterly, Annual)
-  // -------------------------------------------------------------
-  const durationBtns = document.querySelectorAll('.pricing-duration-btn');
-  const planPrices = {
-    monthly: { starter: '₹1,499', pro: '₹3,499', elite: '₹8,999', suffix: '/ Month' },
-    quarterly: { starter: '₹3,999', pro: '₹8,999', elite: '₹22,999', suffix: '/ 3 Months' },
-    annual: { starter: '₹11,999', pro: '₹24,999', elite: '₹59,999', suffix: '/ Year' }
-  };
-
-  const starterPriceEl = document.getElementById('price-starter');
-  const proPriceEl = document.getElementById('price-pro');
-  const elitePriceEl = document.getElementById('price-elite');
-
-  durationBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      durationBtns.forEach(b => {
-        b.classList.remove('bg-yellow-400', 'text-black', 'font-bold');
-        b.classList.add('text-gray-400');
-      });
-      btn.classList.add('bg-yellow-400', 'text-black', 'font-bold');
-      btn.classList.remove('text-gray-400');
-
-      const planKey = btn.getAttribute('data-plan');
-      if (planPrices[planKey]) {
-        if (starterPriceEl) starterPriceEl.innerHTML = `${planPrices[planKey].starter} <span class="text-xs text-gray-400 font-normal">${planPrices[planKey].suffix}</span>`;
-        if (proPriceEl) proPriceEl.innerHTML = `${planPrices[planKey].pro} <span class="text-xs text-gray-400 font-normal">${planPrices[planKey].suffix}</span>`;
-        if (elitePriceEl) elitePriceEl.innerHTML = `${planPrices[planKey].elite} <span class="text-xs text-gray-400 font-normal">${planPrices[planKey].suffix}</span>`;
-      }
-    });
-  });
-
-  // -------------------------------------------------------------
-  // 7. Branch Switcher (Railway Road vs West Raja Street)
+  // 5. Branch Switcher (Railway Road vs West Raja Street)
   // -------------------------------------------------------------
   const branchBtns = document.querySelectorAll('.branch-tab-btn');
   const branchDetails = document.querySelectorAll('.branch-detail-content');
 
   branchBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      branchBtns.forEach(b => b.classList.remove('active', 'border-yellow-400', 'bg-yellow-400', 'text-black'));
+      branchBtns.forEach(b => b.classList.remove('active', 'bg-purple-600', 'text-white'));
       branchBtns.forEach(b => b.classList.add('bg-gray-800', 'text-gray-300'));
 
-      btn.classList.add('active', 'bg-yellow-400', 'text-black', 'font-bold');
+      btn.classList.add('active', 'bg-purple-600', 'text-white', 'font-bold');
       btn.classList.remove('bg-gray-800', 'text-gray-300');
 
       const targetBranch = btn.getAttribute('data-branch');
@@ -211,7 +151,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // -------------------------------------------------------------
-  // 8. Interactive Goal Finder Quiz Widget
+  // 6. Interactive Goal Finder Quiz Widget
   // -------------------------------------------------------------
   const quizForm = document.getElementById('goal-quiz-form');
   const quizResultBox = document.getElementById('quiz-result-box');
@@ -229,7 +169,7 @@ document.addEventListener('DOMContentLoaded', () => {
       let recDetails = "";
 
       if (goal === "weight-loss") {
-        recTitle = "🔥 Weight Loss & Fat Burning Circuit";
+        recTitle = "✨ Weight Loss & Fat Burning Circuit";
         recDetails = `Based on your ${exp} level and ${time} preference, we recommend our High-Intensity Fat Loss Circuit with a customized protein macro diet chart.`;
       } else if (goal === "muscle-gain") {
         recTitle = "💪 Hypertrophy & Muscle Building Split";
@@ -242,16 +182,16 @@ document.addEventListener('DOMContentLoaded', () => {
         recDetails = `Great choice! Build stamina and core endurance with battle ropes, kettlebells, and treadmill cardio intervals.`;
       }
 
-      quizRecommendationText.innerHTML = `<strong class="text-yellow-400 font-bold block text-base mb-1">${recTitle}</strong>${recDetails}`;
+      quizRecommendationText.innerHTML = `<strong class="text-purple-300 font-bold block text-base mb-1">${recTitle}</strong>${recDetails}`;
       quizResultBox.classList.remove('hidden');
 
       const msg = encodeURIComponent(`Hi S Master Fitness! I completed the program finder on your website.\nGoal: ${goal}\nExperience: ${exp}\nTime: ${time}\nRecommended: ${recTitle}`);
-      quizWaBtn.href = `https://wa.me/918940690900?text=${msg}`;
+      quizWaBtn.href = `https://wa.me/${PHONE_NUMBER}?text=${msg}`;
     });
   }
 
   // -------------------------------------------------------------
-  // 9. Interactive BMI Calculator
+  // 7. Interactive BMI Calculator
   // -------------------------------------------------------------
   const bmiForm = document.getElementById('bmi-form');
   const bmiResultContainer = document.getElementById('bmi-result');
@@ -283,11 +223,11 @@ document.addEventListener('DOMContentLoaded', () => {
           advice = 'Great shape! Maintain your fitness levels with our Body Sculpting, Muscle Toning & CrossFit Conditioning programs.';
         } else if (bmi >= 25 && bmi < 29.9) {
           category = 'Overweight';
-          colorClass = 'text-yellow-400';
+          colorClass = 'text-purple-400';
           advice = 'Our Weight Loss & Fat Burning Circuit coupled with personal trainer accountability will help you shed extra pounds quickly and safely!';
         } else {
           category = 'Obese Range';
-          colorClass = 'text-red-500';
+          colorClass = 'text-red-400';
           advice = 'Take control today! Work 1-on-1 with our Certified Personal Coaches for low-impact cardio, metabolism reset & lifestyle transformation.';
         }
 
@@ -301,14 +241,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const bmiWaBtn = document.getElementById('bmi-wa-btn');
         if (bmiWaBtn) {
           const msg = encodeURIComponent(`Hi S Master Fitness! My BMI score is ${bmi} (${category}). I want advice on starting a gym membership in Kanchipuram.`);
-          bmiWaBtn.href = `https://wa.me/918940690900?text=${msg}`;
+          bmiWaBtn.href = `https://wa.me/${PHONE_NUMBER}?text=${msg}`;
         }
       }
     });
   }
 
   // -------------------------------------------------------------
-  // 10. Free 1-Day Trial Modal Logic
+  // 8. Free 1-Day Trial Modal Logic
   // -------------------------------------------------------------
   const modal = document.getElementById('trial-modal');
   const openModalBtns = document.querySelectorAll('.open-trial-modal');
@@ -349,7 +289,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const waMsg = encodeURIComponent(`Hi S Master Fitness! I want to claim my FREE 1-Day Trial Pass.\nName: ${name}\nPhone: ${phone}\nBranch: ${branch}\nGoal: ${goal}`);
       
-      window.open(`https://wa.me/918940690900?text=${waMsg}`, '_blank');
+      window.open(`https://wa.me/${PHONE_NUMBER}?text=${waMsg}`, '_blank');
       
       modal.classList.add('hidden');
       modal.classList.remove('flex');
@@ -358,7 +298,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // -------------------------------------------------------------
-  // 11. FAQ Accordion Toggle
+  // 9. FAQ Accordion Toggle
   // -------------------------------------------------------------
   const faqItems = document.querySelectorAll('.faq-item');
   faqItems.forEach(item => {
